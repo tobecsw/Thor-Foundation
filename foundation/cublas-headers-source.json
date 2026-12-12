@@ -1,0 +1,46 @@
+{
+  "version": "13.11.0.59",
+  "wheel": "nvidia_cublas-13.11.0.59-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+  "url": "https://files.pythonhosted.org/packages/7d/ab/81288302e929641df74a6003666893b45948509493d52071c6402793b54d/nvidia_cublas-13.11.0.59-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+  "wheel_sha256_expected": "76ab19833fe8b305ca9ff74a83a695c893e1e8bdafa1c23c0520c12d16ba7ef8",
+  "verification": "HTTPS range + ZIP CRC + wheel RECORD per-file SHA256; full wheel not downloaded or hashed",
+  "headers": [
+    {
+      "name": "cublas.h",
+      "member": "nvidia/cu13/include/cublas.h",
+      "sha256": "398782f64b27abe14e23b1901909d4cc5c7107ff787d9fa53420d8f31541f9c1",
+      "bytes": 41196
+    },
+    {
+      "name": "cublasLt.h",
+      "member": "nvidia/cu13/include/cublasLt.h",
+      "sha256": "2b095d199fcf42f6dec525d7bf684bb14532d5689327cc58b342d09765c0166b",
+      "bytes": 122309
+    },
+    {
+      "name": "cublasXt.h",
+      "member": "nvidia/cu13/include/cublasXt.h",
+      "sha256": "096f5dc976064945b5c045eb555ca153a3b104ad4f52f32861d5469504fb2fd0",
+      "bytes": 37380
+    },
+    {
+      "name": "cublas_api.h",
+      "member": "nvidia/cu13/include/cublas_api.h",
+      "sha256": "06e7b3ee9d4de4495ec4a0b96a9f830ca82a8cf3ebf813fab653c6a3998a4c72",
+      "bytes": 331799
+    },
+    {
+      "name": "cublas_v2.h",
+      "member": "nvidia/cu13/include/cublas_v2.h",
+      "sha256": "78514be9bda58bf84a21eb35a8d31b6744562a62beab78757ce22eae7c6f1b26",
+      "bytes": 15399
+    },
+    {
+      "name": "nvblas.h",
+      "member": "nvidia/cu13/include/nvblas.h",
+      "sha256": "75708b47eda8522245ccbb03b4800ad3d9b8d9cb781b41d6758cc152e0cf5e97",
+      "bytes": 23341
+    }
+  ],
+  "network_bytes": 52822
+}
