@@ -54,6 +54,28 @@ These results are from one existing Thor-U, not a speedup against an unadapted u
 
 官方计算库来源 / Vendor sources: [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads), [cuDNN](https://developer.nvidia.com/cudnn), [cuDNN Frontend](https://github.com/NVIDIA/cudnn-frontend). Follow the authorized platform-specific installation instructions.
 
+### 推荐权重 / Recommended model assets
+
+以下为当前 Thor-U 搭配的公开复现建议；仅替换文本编码器为普通非 AWQ NVFP4。权重由各来源独立下载，仓库不分发权重。
+
+Public reproduction configuration follows the existing Thor-U stack, except that the text encoder is replaced by a standard non-AWQ NVFP4 candidate. Download assets separately under their own licenses.
+
+| 用途 / Role | 文件（相对于 MODELS） / File relative to MODELS | 来源 / Source |
+|---|---|---|
+| 主模型 / DiT INT8 | `diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors` | [Comfy-Org](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) |
+| 文本编码 / Text encoder NVFP4 | `text_encoders/qwen3vl_32b_minimax_h3_nvfp4.safetensors` | [6block](https://huggingface.co/6block/MiniMax-H3-Qwen3-VL-NVFP4) |
+| 视频 VAE 质量优先 / Quality | `vae/minimax_h3_video_vae_fp16.safetensors` | [Comfy-Org VAE](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) |
+| 视频 VAE 可选 / Optional INT8 | `vae/minimax_h3_video_vae_int8_convrot.safetensors` | [Comfy-Org VAE](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) |
+| 音频 VAE / Audio | `vae/minimax_h3_audio_vae_fp32.safetensors` | [Comfy-Org VAE](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) |
+| 8步加速 / 8-step Turbo | `loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors` | [Comfy-Org LoRAs](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/loras) |
+| Step600 可选 / Alternative Turbo | `loras/minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors` | [drbaph](https://huggingface.co/drbaph/MiniMax-H3-Turbo-Lora-ComfyUI) |
+| 可选超分 / Optional RelayVSR x2 | `diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors` | [Comfy-Org/RelayVSR](https://huggingface.co/Comfy-Org/RelayVSR/tree/202c35eb0a5bb64b7017d5a09ea9acea87b7a081) |
+| 超分 VAE / RelayVSR VAE | `vae/relayvsr_flash_vae_x2_fp32.safetensors` | [Comfy-Org/RelayVSR](https://huggingface.co/Comfy-Org/RelayVSR/tree/202c35eb0a5bb64b7017d5a09ea9acea87b7a081) |
+
+建议先采用 INT8 DiT、FP8 注意力、FP16 视频 VAE、FP32 音频 VAE，以及单个 8 步 Turbo LoRA；Step600 为另一个可选配方，不默认叠加两个 Turbo LoRA。普通 NVFP4 编码器来自公开基础模型量化（约 17.86 GB），尚未在本 Thor-U 完成同口径回归，不保证与历史生成结果一致。下载后使用 doctor 检查兼容性并验证短视频、显存及质量。可选超分文件已完成下载/归档核验，不代表所有超分工作流已验收。
+
+Start with INT8 DiT, FP8 attention, FP16 video VAE, FP32 audio VAE and one 8-step Turbo LoRA; Step600 is an alternative recipe, not a second Turbo adapter to stack by default. The standard NVFP4 encoder is a public base-model quantization (~17.86 GB), pending matched Thor-U regression. Historical output hashes are not guaranteed with this replacement. Validate with doctor and a short render. Optional RelayVSR assets were download/archive verified; this does not establish full upscale workflow validation.
+
 ### 运行库目录约定 / Runtime layout contract
 
 ```text
