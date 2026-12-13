@@ -166,13 +166,7 @@ Check doctor, model availability, SM110a, and a short render using matched model
 Foundation 跟踪 NVIDIA；Tela 使用 `refresh_tela.py` 独立重放更新、隔离构建和回归；Studio 通过原生 updater 和外置 supervisor 更新。依赖变更单独验收。不需要三层每次同时重编，不自动降级，不设置不必要版本锁。
 Follow NVIDIA in Foundation, use Tela's refresh/rebuild/regression workflow, and use Studio's native updater with its external supervisor. Validate dependency changes separately; no unnecessary coordinated rebuild or version lock.
 
-## 9. 与 RTX 3080M Unlock 的区别 / Distinction from RTX 3080M Unlock
-
-[rtx3080m-unlock](https://github.com/tobecsw/rtx3080m-unlock) 是独立的 Ampere GA104M 笔记本 GPU UEFI 实验（Windows 启动前 SS0-only）；不是 Thor 的组件，不需要搭配使用，也不能把其固件/UEFI 方法套用到 Thor。它采用 GPL-2.0-only，已保存基准的 FP16/BF16 GEMM 分别提升 64.7%/61.6%，但不是同环境严格 A/B，也未证明游戏或长期稳定性。Thor 是 Linux 用户态计算栈适配，不执行该 UEFI 解锁。
-
-RTX 3080M Unlock is a separate Ampere laptop GPU pre-Windows SS0-only UEFI experiment, not a Thor component or prerequisite. It is GPL-2.0-only; saved-baseline FP16/BF16 GEMM changes were +64.7%/+61.6%, not a controlled same-environment A/B or proven application/game speedup. Thor adapts a Linux user-space software stack, not UEFI unlocking.
-
-## 10. 许可和边界 / Licensing and limits
+## 9. 许可和边界 / Licensing and limits
 
 上游项目各自许可证适用（Tela BSL 1.1、Studio Source-Available Community License 1.0、Pico MIT 声明）；独立代码公开授权待定。私有仓库不等于公开开源授权。本指南已按仓库实际 CLI 核对，但没有在第二台空白设备执行完整安装；缺失的运行库、模型资产以及平台适配需自行合法获取和核验。
 Upstream licenses remain applicable. Independent-code public licensing is undecided. Private repository access is not public open-source permission. Commands are checked against the actual CLI, but this guide has not been executed end-to-end on a second blank device; obtain and validate platform-specific dependencies and model assets separately.

@@ -19,8 +19,6 @@ Layer 1 — compute infrastructure. Makes authorized NVIDIA libraries reusable b
 
 **[完整复现教程 / Complete setup guide](GETTING-STARTED.md)** — 从克隆、环境预检、编译到网页启动。 Clone, preflight, build, launch and verify. 当前仅授权用户可访问；需另行准备兼容 Linux、官方运行库和模型资产，不是一键整机安装包。 Authorized access only; compatible Linux, vendor runtime and model assets are separate prerequisites.
 
-**与 [RTX 3080M Unlock](https://github.com/tobecsw/rtx3080m-unlock) 的区别 / Distinction:** 3080M Unlock 是独立 Ampere 笔记本 GPU 的 UEFI SS0 吞吐解锁实验（GPL-2.0-only），与 Thor Linux 软件栈无依赖关系，不能混用。 The 3080M project is an independent Ampere laptop GPU pre-Windows UEFI SS0 throughput experiment (GPL-2.0-only), not a Thor component or prerequisite.
-
 ## 中文
 
 Thor-U（SM110a）的共享算力底座。复用 NVIDIA 官方工具链与计算库，按实际缺口吸收其他开发者的成熟实现；只做必要适配、能力解锁和实测调优，不重复建设运行环境。
