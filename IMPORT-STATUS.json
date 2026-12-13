@@ -1,5 +1,11 @@
 {
-  "source": "Rev.101 source package",
-  "status": "private local split; no production changes",
-  "runtime_revalidation_pending": true
+  "source": "Rev.101 independent split",
+  "deployment": "isolated Thor-U validation; production unchanged",
+  "cloud_published": false,
+  "status": "board foundation preflight passed",
+  "runtime_revalidation_pending": false,
+  "tests": 5,
+  "headers_compile_and_link": true,
+  "application_deps_required": false,
+  "baseline_hash_opt_in": true
 }
