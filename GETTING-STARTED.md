@@ -41,8 +41,8 @@ Pico is a separate LLM consumer, not part of this three-repository H3 stack.
 | 峰值 GPU 分配 / Peak GPU allocation | 23302 MiB in both runs |
 | Studio 原生升级 / Native update | 0.4.11 → 0.4.12; explicit and failed-health rollback passed |
 
-以上是现有 Thor-U 实机验收，不是相对未适配官方原版的速度提升。历史局部调优覆盖 BF16/INT8/NVFP4 共20个实际矩阵规格，2个获得收益；不能据此宣称整条推理链全局最优。未验证第二台设备、全部工作流、能耗或完整恢复演练。
-These results are from one existing Thor-U, not a speedup against an unadapted upstream engine. Historical tuning evaluated 20 BF16/INT8/NVFP4 matrix shapes; two benefited. This does not establish a global optimum, universal device support, all workflow coverage, energy results or a full recovery drill.
+以上是现有 Thor-U 实机原配置验收，不是相对未适配官方原版的速度提升。历史局部调优覆盖 BF16/INT8/NVFP4 共20个实际矩阵规格，2个获得收益；不能据此宣称整条推理链全局最优。未验证第二台设备、全部工作流、能耗或完整恢复演练。
+These results are from the original configuration on one existing Thor-U, not a speedup against an unadapted upstream engine. Historical tuning evaluated 20 BF16/INT8/NVFP4 matrix shapes; two benefited. This does not establish a global optimum, universal device support, all workflow coverage, energy results or a full recovery drill.
 
 ## 3. 准备条件 / Prerequisites
 
@@ -58,7 +58,7 @@ These results are from one existing Thor-U, not a speedup against an unadapted u
 
 以下为当前 Thor-U 搭配的公开复现建议；仅替换文本编码器为普通非 AWQ NVFP4。权重由各来源独立下载，仓库不分发权重。
 
-Public reproduction configuration follows the existing Thor-U stack, except that the text encoder is replaced by a standard non-AWQ NVFP4 candidate. Download assets separately under their own licenses.
+Public reproduction configuration follows the existing Thor-U stack, except that the text encoder is replaced by a standard non-AWQ NVFP4. Download assets separately under their own licenses.
 
 | 用途 / Role | 文件（相对于 MODELS） / File relative to MODELS | 来源 / Source |
 |---|---|---|
@@ -72,9 +72,9 @@ Public reproduction configuration follows the existing Thor-U stack, except that
 | 可选超分 / Optional RelayVSR x2 | `diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors` | [Comfy-Org/RelayVSR](https://huggingface.co/Comfy-Org/RelayVSR/tree/202c35eb0a5bb64b7017d5a09ea9acea87b7a081) |
 | 超分 VAE / RelayVSR VAE | `vae/relayvsr_flash_vae_x2_fp32.safetensors` | [Comfy-Org/RelayVSR](https://huggingface.co/Comfy-Org/RelayVSR/tree/202c35eb0a5bb64b7017d5a09ea9acea87b7a081) |
 
-建议先采用 INT8 DiT、FP8 注意力、FP16 视频 VAE、FP32 音频 VAE，以及单个 8 步 Turbo LoRA；Step600 为另一个可选配方，不默认叠加两个 Turbo LoRA。普通 NVFP4 编码器来自公开基础模型量化（约 17.86 GB），尚未在本 Thor-U 完成同口径回归，不保证与历史生成结果一致。下载后使用 doctor 检查兼容性并验证短视频、显存及质量。可选超分文件已完成下载/归档核验，不代表所有超分工作流已验收。
+建议采用 INT8 DiT、FP8 注意力、FP16 视频 VAE、FP32 音频 VAE 和单个 Turbo LoRA；Step600 与 8 步 Turbo 为两种可选配方。权重下载后运行 doctor 并生成短视频检查安装。
 
-Start with INT8 DiT, FP8 attention, FP16 video VAE, FP32 audio VAE and one 8-step Turbo LoRA; Step600 is an alternative recipe, not a second Turbo adapter to stack by default. The standard NVFP4 encoder is a public base-model quantization (~17.86 GB), pending matched Thor-U regression. Historical output hashes are not guaranteed with this replacement. Validate with doctor and a short render. Optional RelayVSR assets were download/archive verified; this does not establish full upscale workflow validation.
+Start with INT8 DiT, FP8 attention, FP16 video VAE, FP32 audio VAE and one Turbo LoRA. Step600 and 8-step Turbo are alternative recipes. Run doctor and a short render after installation.
 
 ### 运行库目录约定 / Runtime layout contract
 
