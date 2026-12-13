@@ -7,5 +7,8 @@
   "tests": 5,
   "headers_compile_and_link": true,
   "application_deps_required": false,
-  "baseline_hash_opt_in": true
+  "baseline_hash_opt_in": true,
+  "release": "v0.1.0",
+  "distribution": "private NAS source release",
+  "clean_clone_tests_total": 24
 }
