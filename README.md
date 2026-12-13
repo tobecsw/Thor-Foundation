@@ -5,6 +5,22 @@
 
 [中文](#中文) | [English](#english) | [v0.1.0 Release / 发布说明](RELEASE.md)
 
+## 先看这里 / Start here
+
+第一层：算力基础设施。它负责让 Thor-U 的原厂 NVIDIA 计算库被上层正确、安全地复用，不是一个独立模型推理软件。
+
+Layer 1 — compute infrastructure. Makes authorized NVIDIA libraries reusable by applications on Thor-U; it is not a standalone model inference engine.
+
+**当前效果 / Verified results:** 5/5 资源策略测试通过；官方库真实编译/链接预检通过。历史20个矩阵规格择优中2个有收益（BF16 最大1.116×、INT8 最大1.076×），并非全局最优。
+
+5/5 resource tests and live header compile/link preflight passed. Historical 20-shape tuning found improvements in two cases (up to 1.116× BF16 and 1.076× INT8), not a global optimum.
+
+**完整搭配 / Full stack:** [Thor-Foundation](https://github.com/tobecsw/Thor-Foundation) → [Thor-Tela](https://github.com/tobecsw/Thor-Tela) → [Thor-Studio](https://github.com/tobecsw/Thor-Studio)。底座 → 引擎 → 网页应用；foundation → inference → web UI. Foundation 可独立使用，Tela 不依赖 Studio；要完整网页生成，三个仓库都需要。 Foundation works independently; Tela needs no Studio; the complete web stack uses all three.
+
+**[完整复现教程 / Complete setup guide](GETTING-STARTED.md)** — 从克隆、环境预检、编译到网页启动。 Clone, preflight, build, launch and verify. 当前仅授权用户可访问；需另行准备兼容 Linux、官方运行库和模型资产，不是一键整机安装包。 Authorized access only; compatible Linux, vendor runtime and model assets are separate prerequisites.
+
+**与 [RTX 3080M Unlock](https://github.com/tobecsw/rtx3080m-unlock) 的区别 / Distinction:** 3080M Unlock 是独立 Ampere 笔记本 GPU 的 UEFI SS0 吞吐解锁实验（GPL-2.0-only），与 Thor Linux 软件栈无依赖关系，不能混用。 The 3080M project is an independent Ampere laptop GPU pre-Windows UEFI SS0 throughput experiment (GPL-2.0-only), not a Thor component or prerequisite.
+
 ## 中文
 
 Thor-U（SM110a）的共享算力底座。复用 NVIDIA 官方工具链与计算库，按实际缺口吸收其他开发者的成熟实现；只做必要适配、能力解锁和实测调优，不重复建设运行环境。
