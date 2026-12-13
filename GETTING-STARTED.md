@@ -3,9 +3,9 @@
 **极简维护 · 能力解锁 · 性能调优**
 **Minimal Maintenance · Capability Unlocking · Performance Tuning**
 
-> 本指南适用于已有兼容 Linux 环境的 Thor-U（aarch64 / SM110a）。这是软件栈集成指南，不是车机刷机教程或通用一键安装包。当前三个仓库为私有，仅已授权账号可访问。
+> 本指南适用于已有兼容 Linux 环境的 Thor-U（aarch64 / SM110a）。这是软件栈集成指南，不是车机刷机教程或通用一键安装包。三个仓库公开可见。
 >
-> For Thor-U (aarch64 / SM110a) with a compatible existing Linux environment. This is a software-stack integration guide, not a firmware flashing guide or universal one-click installer. The three repositories are currently private.
+> For Thor-U (aarch64 / SM110a) with a compatible existing Linux environment. This is a software-stack integration guide, not a firmware flashing guide or universal one-click installer. The three repositories are publicly visible.
 
 ## 1. 三个项目怎样配合 / How the three projects fit together
 
@@ -168,5 +168,5 @@ Follow NVIDIA in Foundation, use Tela's refresh/rebuild/regression workflow, and
 
 ## 9. 许可和边界 / Licensing and limits
 
-上游项目各自许可证适用（Tela BSL 1.1、Studio Source-Available Community License 1.0、Pico MIT 声明）；独立代码公开授权待定。私有仓库不等于公开开源授权。本指南已按仓库实际 CLI 核对，但没有在第二台空白设备执行完整安装；缺失的运行库、模型资产以及平台适配需自行合法获取和核验。
-Upstream licenses remain applicable. Independent-code public licensing is undecided. Private repository access is not public open-source permission. Commands are checked against the actual CLI, but this guide has not been executed end-to-end on a second blank device; obtain and validate platform-specific dependencies and model assets separately.
+上游项目各自许可证适用（Tela BSL 1.1、Studio Source-Available Community License 1.0、Pico MIT 声明）；独立代码公开授权待定。公开可见不等于无限制开源授权。本指南已按仓库实际 CLI 核对，但没有在第二台空白设备执行完整安装；缺失的运行库、模型资产以及平台适配需自行合法获取和核验。
+Upstream licenses remain applicable. Independent-code public licensing is undecided. Public visibility does not grant an unrestricted open-source license. Commands are checked against the actual CLI, but this guide has not been executed end-to-end on a second blank device; obtain and validate platform-specific dependencies and model assets separately.

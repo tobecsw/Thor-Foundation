@@ -17,7 +17,7 @@ Layer 1 — compute infrastructure. Makes authorized NVIDIA libraries reusable b
 
 **完整搭配 / Full stack:** [Thor-Foundation](https://github.com/tobecsw/Thor-Foundation) → [Thor-Tela](https://github.com/tobecsw/Thor-Tela) → [Thor-Studio](https://github.com/tobecsw/Thor-Studio)。底座 → 引擎 → 网页应用；foundation → inference → web UI. Foundation 可独立使用，Tela 不依赖 Studio；要完整网页生成，三个仓库都需要。 Foundation works independently; Tela needs no Studio; the complete web stack uses all three.
 
-**[完整复现教程 / Complete setup guide](GETTING-STARTED.md)** — 从克隆、环境预检、编译到网页启动。 Clone, preflight, build, launch and verify. 当前仅授权用户可访问；需另行准备兼容 Linux、官方运行库和模型资产，不是一键整机安装包。 Authorized access only; compatible Linux, vendor runtime and model assets are separate prerequisites.
+**[完整复现教程 / Complete setup guide](GETTING-STARTED.md)** — 从克隆、环境预检、编译到网页启动。 Clone, preflight, build, launch and verify. 需另行准备兼容 Linux、官方运行库和模型资产，不是一键整机安装包。 Compatible Linux, vendor runtime and model assets are separate prerequisites.
 
 ## 中文
 
@@ -45,5 +45,5 @@ Preflight: `python foundation/check_foundation.py --runtime <runtime> --wrapper 
 
 ## 许可 / Licensing
 
-私人源码发布；自主代码公开许可尚未选定。保留第三方授权与署名。
-Private source release; the public license for independently authored code is not yet selected. Preserve third-party licenses and attribution. See [NOTICE](NOTICE.md).
+源码公开可见；自主代码公开许可尚未选定。保留第三方授权与署名。
+Publicly visible source; the public license for independently authored code is not yet selected. Preserve third-party licenses and attribution. See [NOTICE](NOTICE.md).
