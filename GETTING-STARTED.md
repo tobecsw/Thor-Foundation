@@ -56,14 +56,14 @@ These results are from the original configuration on one existing Thor-U, not a 
 
 ### 推荐权重 / Recommended model assets
 
-以下为当前 Thor-U 搭配的公开复现建议；仅替换文本编码器为普通非 AWQ NVFP4。权重由各来源独立下载，仓库不分发权重。
+Thor-H3 v0.2.0 候选已验证 Comfy-Org NVFP4 AWQ。6block 普通版首尾层为 BF16，当前加载器不兼容。权重由各来源独立下载，仓库不分发权重。
 
-Public reproduction configuration follows the existing Thor-U stack, except that the text encoder is replaced by a standard non-AWQ NVFP4. Download assets separately under their own licenses.
+The v0.2.0 candidate uses the tested Comfy-Org NVFP4 AWQ text encoder. The mixed BF16/NVFP4 6block checkpoint is incompatible with this loader. Download assets separately under their own licenses.
 
 | 用途 / Role | 文件（相对于 MODELS） / File relative to MODELS | 来源 / Source |
 |---|---|---|
 | 主模型 / DiT INT8 | `diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors` | [Comfy-Org](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) |
-| 文本编码 / Text encoder NVFP4 | `text_encoders/qwen3vl_32b_minimax_h3_nvfp4.safetensors` | [6block](https://huggingface.co/6block/MiniMax-H3-Qwen3-VL-NVFP4) |
+| 文本编码 / Text encoder NVFP4 | `text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` | [Comfy-Org](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/4b53a35191437de05370da548e59aeabe2a5a09a/text_encoders) |
 | 视频 VAE 质量优先 / Quality | `vae/minimax_h3_video_vae_fp16.safetensors` | [Comfy-Org VAE](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) |
 | 视频 VAE 可选 / Optional INT8 | `vae/minimax_h3_video_vae_int8_convrot.safetensors` | [Comfy-Org VAE](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) |
 | 音频 VAE / Audio | `vae/minimax_h3_audio_vae_fp32.safetensors` | [Comfy-Org VAE](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) |
