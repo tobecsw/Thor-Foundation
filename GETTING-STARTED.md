@@ -32,9 +32,9 @@ Pico is a separate LLM consumer, not part of this three-repository H3 stack.
 
 ## 2. 当前验收效果 / Verified results
 
-当前本机正式0.6.1 R3 / 0.5.9；Foundation底座不变。新安装从官方Studio 0.5.9校验ZIP、[配套签名Thor-Tela R3](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.1-r3)及三个公开仓库的当前适配开始。保留人工升级：老用户更新外置launcher后，在原按钮手动检查/切换；不要把GitHub泛`latest`（可能返回旧稳定tag）当作签名引擎版本。冷NVFP4打包须预检足够的cache/spill工作空间，本机真实曾需要14214MiB临时空间；仅精确同checkpoint/mtime/header且相同文件系统的已验派生缓存允许复用，不分发权重。
+当前本机正式0.6.2 R4 / 0.5.9；Foundation底座不变。新安装从官方Studio 0.5.9校验ZIP、[配套签名Thor-Tela R4](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.2-r4)及三个公开仓库的当前适配开始。保留人工升级：老用户更新外置launcher后，在原按钮手动检查/切换；不要把GitHub泛`latest`（可能返回旧稳定tag）当作签名引擎版本。冷NVFP4打包须预检足够的cache/spill工作空间，本机真实曾需要14214MiB临时空间；仅精确同checkpoint/mtime/header且相同文件系统的已验派生缓存允许复用，不分发权重。
 
-Current local production is 0.6.1 R3 / 0.5.9 on the unchanged Foundation. Existing users must update the external launcher before clicking the signed engine update; new users install the explicitly verified version pair. Keep sufficient cache/spill disk space for first-run packing. Use the explicit published pair only; second bare-device acceptance has not been demonstrated.
+Current local production is 0.6.2 R4 / 0.5.9 on the unchanged Foundation. Existing users must update the external launcher before clicking the signed engine update; new users install the explicitly verified version pair. Keep sufficient cache/spill disk space for first-run packing. Use the explicit published pair only; second bare-device acceptance has not been demonstrated.
 
 
 | 项目 / Metric | v0.1.0 evidence |
@@ -110,13 +110,13 @@ These are the current tool layout contracts, not directories automatically creat
 mkdir -p "$HOME/thor-stack"
 cd "$HOME/thor-stack"
 git clone --branch main https://github.com/tobecsw/Thor-Foundation.git
-git clone --branch v0.6.1-r3 https://github.com/tobecsw/Thor-Tela.git
-git clone --branch v0.5.9-r3 https://github.com/tobecsw/Thor-Studio.git
+git clone --branch v0.6.2-r4 https://github.com/tobecsw/Thor-Tela.git
+git clone --branch v0.5.9-r4 https://github.com/tobecsw/Thor-Studio.git
 git clone https://github.com/sfumato-ai/tela.git upstream-tela
 ```
 
-当前 Tela 0.6.1 R3 使用 `f606750be9eb8a3dc5a6f14f314ebca2c767b374`；来源清单/外置补丁正反校验，无需修改官方仓库。Studio从[官方v0.5.9](https://github.com/panxxpan/Tela-H3-Studio/releases/tag/v0.5.9)获取并验SHA256 `0e0e426df6ea28a85c227bbc990f3158a1d15fd1622e5b459c677075ca53528a`。v0.1.0历史重放仍可从Git历史找到固定commit f0bdabbe…。
-The current Tela source reference is the v0.6.1 commit above. Source replay applies the verified external patch without changing upstream. Obtain the official Studio 0.5.9 release ZIP separately and verify the published SHA-256. A fresh isolated directory was successfully installed and started with the exact tested R3 binary and the portable paired launcher (no GPU execution); the outdated launcher was rejected before installation. A second bare device remains untested.
+当前 Tela 0.6.2 R4 使用 `b714e2419016fe2b7475c354fcfda447cc5d67bd`；来源清单/外置补丁正反校验，无需修改官方仓库。Studio从[官方v0.5.9](https://github.com/panxxpan/Tela-H3-Studio/releases/tag/v0.5.9)获取并验SHA256 `0e0e426df6ea28a85c227bbc990f3158a1d15fd1622e5b459c677075ca53528a`。v0.1.0历史重放仍可从Git历史找到固定commit f0bdabbe…。
+The current Tela source reference is the v0.6.2 commit above. Source replay applies the verified external patch without changing upstream. Obtain the official Studio 0.5.9 release ZIP separately and verify the published SHA-256. A fresh isolated directory was successfully installed and started with the exact tested R4 binary and the portable paired launcher (no GPU execution); the outdated launcher was rejected before installation. A second bare device remains untested.
 
 ## 5. 第二步：预检 Foundation / Step 2: Foundation preflight
 
@@ -143,22 +143,22 @@ Preflight creates a new compiler wrapper without replacing the runtime. Lock fil
 
 ### 推荐：已验签名成品 / Recommended: verified signed package
 
-从 [v0.6.1-r3](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.1-r3) 下载引擎包、thor-channel.json（独立签名）和 SHA256SUMS 到同一个用户选择的空目录。v0.6.1-r3 为兼容发行标签，真实引擎版本为 0.6.1/ABI5。使用已配对 Studio 0.5.9 R3 源码仓库内固定的公钥验证，而不是信任下载包自带的公钥。
+从 [v0.6.2-r4](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.2-r4) 下载引擎包、thor-channel.json（独立签名）和 SHA256SUMS 到同一个用户选择的空目录。v0.6.2-r4 为兼容发行标签，真实引擎版本为 0.6.2/ABI5。使用已配对 Studio 0.5.9 R4 源码仓库内固定的公钥验证，而不是信任下载包自带的公钥。
 
 With the three repositories checked out as above and Linux OpenSSL 3 and Python 3.11+, verify against the public key pinned in the paired Studio adapter and unpack only to a new directory. The package contains upstream tokenizer/calibration/runtime resources, not model checkpoints or vendor libraries.
 
 ```bash
 cd "$ROOT"
 DOWNLOAD=/path/to/download-directory
-PACKAGE="$DOWNLOAD/Thor-Tela-v0.6.1-linux-aarch64-sm110a.tar.gz"
+PACKAGE="$DOWNLOAD/Thor-Tela-v0.6.2-linux-aarch64-sm110a.tar.gz"
 CHANNEL="$DOWNLOAD/thor-channel.json"
-DEST="$SCRATCH/tela-0.6.1-r3"
+DEST="$SCRATCH/tela-0.6.2-r4"
 PYTHONPATH="$ROOT/Thor-Studio/studio/adapter" python3 - "$CHANNEL" "$PACKAGE" "$DEST" <<'PY'
 from pathlib import Path
 import sys
-from thor_studio.engine_channel import signed,unpack,R3_ENGINE
+from thor_studio.engine_channel import signed,unpack,QUALIFIED_RELEASES
 manifest=signed(Path(sys.argv[1]).read_bytes())
-assert manifest['version']=='0.6.1' and manifest['engine']==R3_ENGINE
+assert manifest['version']=='0.6.2' and manifest['engine']==QUALIFIED_RELEASES['0.6.2']['engine']
 dest=Path(sys.argv[3]);dest.mkdir()
 engine=unpack(Path(sys.argv[2]),dest,manifest)
 print(engine)
@@ -166,13 +166,13 @@ PY
 ENGINE="$DEST/bin/tela-native"
 ```
 
-预检、Studio接入和短片测试仍需完成；初次缓存需足够磁盘，默认40GiB逻辑预算只适用于匹配的45GiB物理池。旧用户先手动更新两个外置源码适配仓库至明确的配套标签，保持原有服务参数、路径与状态；空闲后以原部署方式停止Studio、使用新版外置launcher/adapter并执行doctor、正常重启Studio，再点原「Tela 本体升级」检查并手动切换。若现有部署有独立外置配置，先备份，核对其实际引用更新后的配套文件；不要将一个旧版单文件通道覆盖成新版本。更新前保留原程序/引擎及用户状态。旧数字updater故意不发现R3。
+预检、Studio接入和短片测试仍需完成；初次缓存需足够磁盘，默认40GiB逻辑预算只适用于匹配的45GiB物理池。旧用户先手动更新两个外置源码适配仓库至明确的配套标签，保持原有服务参数、路径与状态；空闲后以原部署方式停止Studio、使用新版外置launcher/adapter并执行doctor、正常重启Studio，再点原「Tela 本体升级」检查并手动切换。若现有部署有独立外置配置，先备份，核对其实际引用更新后的配套文件；不要将一个旧版单文件通道覆盖成新版本。更新前保留原程序/引擎及用户状态。旧数字及R3 updater故意不发现R4。
 
 Existing users: keep your previous program/engine and data backup, update both paired external adapter and launcher manually while idle (using your existing deployment/service arguments and paths), run doctor and restart only Studio normally, then use its existing signed engine update button. Never replace an active runtime or bypass the pairing check. Direct migration from an unchanged old launcher is intentionally not supported.
 
 ### 备选：隔离源码重放 / Alternative: isolated source replay
 
-Freshly built binaries with a different hash are separate candidates and require their own validation; do not bypass the R3 pairing and pool guards.
+Freshly built binaries with a different hash are separate candidates and require their own validation; do not bypass the R4 pairing and pool guards.
 
 ```bash
 PACKAGE="$SCRATCH/tela-build-package"
