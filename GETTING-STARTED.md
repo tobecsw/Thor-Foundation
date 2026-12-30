@@ -61,14 +61,16 @@ These results are from the original configuration on one existing Thor-U, not a 
 
 ### 推荐权重 / Recommended model assets
 
-Thor-H3 v0.2.0 候选已验证 Comfy-Org NVFP4 AWQ。6block 普通版首尾层为 BF16，当前加载器不兼容。权重由各来源独立下载，仓库不分发权重。
+Thor-H3 v0.2.0 的历史候选曾记录 Comfy-Org NVFP4 AWQ；这不代表当前 Tela 0.6.2 R4 / SM110a 的 AWQ 独立验收。新安装默认选择上游官方 INT4 W4A8 或 INT8 ConvRot 候选，按本机实际 header/doctor 核验；本次未独立完成两套官方文本权重的生成验证。NVFP4 AWQ 独立列为官方候选、当前 SM110a 不自动启用或要求下载。已自备兼容 non-AWQ 权重可由原生 doctor 和真实文件头验证识别、保留别名，不作为公开默认或下载源。所有权重自行合法取得，本仓库不分发权重。
 
-The v0.2.0 candidate uses the tested Comfy-Org NVFP4 AWQ text encoder. The mixed BF16/NVFP4 6block checkpoint is incompatible with this loader. Download assets separately under their own licenses.
+The historical v0.2.0 candidate recorded Comfy-Org NVFP4 AWQ, which does not qualify that format for the current Tela 0.6.2 R4 SM110a runtime. For a new install, choose upstream official INT4 W4A8 or INT8 ConvRot candidates and verify the actual header and native doctor; independent render acceptance of those official text weights is still pending. Official AWQ is listed separately and is not automatically enabled or downloaded for SM110a. A user-supplied compatible non-AWQ encoder may be recognized after the real header and doctor checks; it is not the public default or a download source. Obtain assets lawfully and separately; no weights are distributed here.
 
 | 用途 / Role | 文件（相对于 MODELS） / File relative to MODELS | 来源 / Source |
 |---|---|---|
 | 主模型 / DiT INT8 | `diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors` | [Comfy-Org](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) |
-| 文本编码 / Text encoder NVFP4 | `text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` | [Comfy-Org](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/4b53a35191437de05370da548e59aeabe2a5a09a/text_encoders) |
+| 官方文本 / Official text INT4 W4A8 | `text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors` | [sfumato-ai/MiniMax-H3-INT4](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4) |
+| 官方文本 / Official text INT8 ConvRot | `text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors` | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3) |
+| 官方 NVFP4 AWQ / not qualified on this SM110a runtime | `text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` | [Comfy-Org](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/4b53a35191437de05370da548e59aeabe2a5a09a/text_encoders) |
 | 视频 VAE 质量优先 / Quality | `vae/minimax_h3_video_vae_fp16.safetensors` | [Comfy-Org VAE](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) |
 | 视频 VAE 可选 / Optional INT8 | `vae/minimax_h3_video_vae_int8_convrot.safetensors` | [Comfy-Org VAE](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) |
 | 音频 VAE / Audio | `vae/minimax_h3_audio_vae_fp32.safetensors` | [Comfy-Org VAE](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) |
@@ -110,8 +112,8 @@ These are the current tool layout contracts, not directories automatically creat
 mkdir -p "$HOME/thor-stack"
 cd "$HOME/thor-stack"
 git clone --branch main https://github.com/tobecsw/Thor-Foundation.git
-git clone --branch v0.6.2-r4 https://github.com/tobecsw/Thor-Tela.git
-git clone --branch v0.5.9-r4 https://github.com/tobecsw/Thor-Studio.git
+git clone --branch adapter-v0.6.2-r5 https://github.com/tobecsw/Thor-Tela.git
+git clone --branch v0.5.9-r5 https://github.com/tobecsw/Thor-Studio.git
 git clone https://github.com/sfumato-ai/tela.git upstream-tela
 ```
 
@@ -230,3 +232,7 @@ Follow NVIDIA in Foundation, use Tela's refresh/rebuild/regression workflow, and
 
 上游项目各自许可证适用（Tela BSL 1.1、Studio Source-Available Community License 1.0、Pico MIT 声明）；独立代码公开授权待定。公开可见不等于无限制开源授权。本指南已按仓库实际 CLI 核对，但没有在第二台空白设备执行完整安装；缺失的运行库、模型资产以及平台适配需自行合法获取和核验。
 Upstream licenses remain applicable. Independent-code public licensing is undecided. Public visibility does not grant an unrestricted open-source license. Commands are checked against the actual CLI, but this guide has not been executed end-to-end on a second blank device; obtain and validate platform-specific dependencies and model assets separately.
+
+
+## External R5 pairing (manual)
+Use the exact existing signed Tela v0.6.2-r4 engine asset, the Thor-Tela source tag adapter-v0.6.2-r5 and Thor-Studio source tag v0.5.9-r5. Foundation v0.1.0 is unchanged. The engine channel deliberately stays on the R4 tag. On an existing install, back up and validate the exact external launcher and adapter first; retain current models/configuration and the signed previous pointer. The source-only R5 changes do not automatically install or update any engine or model. A fresh installation sets text quantization to auto and preview off; use the upstream official INT4/INT8 candidate catalog, or explicitly provide your own header/doctor-compatible local encoder. Official AWQ is not enabled or required by this SM110a runtime. The publicly maintained guard defaults to 8 GiB free spill space (operator opt-in floor at least 6 GiB) and dynamic protected host budgeting. No vendor or model binaries are distributed.
