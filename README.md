@@ -2,10 +2,14 @@
 
 **当前验证 / Current validated stack (2026-12-31):** Foundation v0.1.0 remains the shared native toolchain and resource foundation for the latest Tela 0.6.3 elastic video/still workflow. 本机沿用45GiB池与原工具链、资源保护；本层此次更新是配套文档。 [性能基线 / Benchmark](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md) · [完整部署 / Setup](GETTING-STARTED.md).
 
+
+**官方 AWQ 新里程碑 / Official NVFP4 AWQ verified (2026-12-31):** 原生55.270秒热成片（768×448/124f/8步/立体声），主DiT与文本各50层常驻。/ 55.270 s warm video, full dual 50-layer residency. [性能基线 / Benchmark](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md#official-nvfp4-awq--%E5%AE%98%E6%96%B9-awq-%E5%AE%9E%E6%9C%BA%E9%AA%8C%E6%94%B6) · [官方下载 / Model sources](https://github.com/tobecsw/Thor-Foundation/blob/main/GETTING-STARTED.md#%E6%8E%A8%E8%8D%90%E6%9D%83%E9%87%8D--recommended-model-assets).
+
 ## 版本演进 / Version evolution
 
 | 日期 / Date | 版本 / Version or source | 主要进展 / Highlights |
 |---|---|---|
+| 2026-12-31 | [官方AWQ验收 / Official AWQ](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md#official-nvfp4-awq--%E5%AE%98%E6%96%B9-awq-%E5%AE%9E%E6%9C%BA%E9%AA%8C%E6%94%B6) | 首推权重与双源下载指引 / Qualified model guidance and publisher links · 55.270 s warm |
 | 2026-12-31 | [Elastic stack compatibility](https://github.com/tobecsw/Thor-Tela/blob/main/ELASTIC-RESIDENCY.md) | 保留共享环境并配套双常驻 / Existing runtime, elastic integration |
 | 2026-12-31 | [Official NVFP4 AWQ recipe](https://github.com/tobecsw/Thor-Foundation/commit/73436e3493403e36ba005766926a016bd51b2d9b) | 官方模型配置指引 / Model guidance |
 | 2026-12-30 | [R5 shared setup](https://github.com/tobecsw/Thor-Foundation/commit/dc391d72c1ff1dc356919b5ea5cbbb0296863978) | 配套安装 / Shared runtime |
