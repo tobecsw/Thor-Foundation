@@ -10,8 +10,10 @@
 | 2026-12-31 | [Official NVFP4 AWQ recipe](https://github.com/tobecsw/Thor-Foundation/commit/73436e3493403e36ba005766926a016bd51b2d9b) | 官方模型配置指引 / Model guidance |
 | 2026-12-30 | [R5 shared setup](https://github.com/tobecsw/Thor-Foundation/commit/dc391d72c1ff1dc356919b5ea5cbbb0296863978) | 配套安装 / Shared runtime |
 | 2026-12-30 | [R4 compatibility](https://github.com/tobecsw/Thor-Foundation/commit/16746d5a279386535a2d318c6b4cd4799bcad5b6) | 编译链接预检与回退 / Preflight and rollback |
-| 2026-12-13 | [v0.1.0](https://github.com/tobecsw/Thor-Foundation/releases/tag/v0.1.0) | 三层解耦 / Native foundation |
+| 2026-12-13 | [v0.1.0](https://github.com/tobecsw/Thor-Foundation/releases/tag/v0.1.0) | 三层解耦 / Native foundation · 24/24全栈测试 / stack checks；历史全量编译780.66 s |
 
+
+维护记录格式 / Update-record format: 日期 · 版本或提交链接 · 修改内容 · 实测性能（仅有实测时，链接唯一基线）。 / Date · version/commit · changes · measured performance when available (link the single benchmark).
 
 **极简维护 · 能力解锁 · 性能调优**
 **Minimal Maintenance · Capability Unlocking · Performance Tuning**
