@@ -143,11 +143,11 @@ Preflight creates a new compiler wrapper without replacing the runtime. Lock fil
 
 ## 6. 第三步：安装签名 Thor-Tela 或隔离源码构建 / Step 3: Signed package or isolated source build
 
-### 推荐：已验签名成品 / Recommended: verified signed package
+### 历史R4/R5签名安装 / Historical R4/R5 signed installation
 
 从 [v0.6.2-r4](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.2-r4) 下载引擎包、thor-channel.json（独立签名）和 SHA256SUMS 到同一个用户选择的空目录。v0.6.2-r4 为兼容发行标签，真实引擎版本为 0.6.2/ABI5。使用已配对 Studio 0.5.9 R4 源码仓库内固定的公钥验证，而不是信任下载包自带的公钥。
 
-With the three repositories checked out as above and Linux OpenSSL 3 and Python 3.11+, verify against the public key pinned in the paired Studio adapter and unpack only to a new directory. The package contains upstream tokenizer/calibration/runtime resources, not model checkpoints or vendor libraries.
+For this historical installation, check out the explicit compatible tags `adapter-v0.6.2-r5` (Thor-Tela) and `v0.5.9-r5` (Thor-Studio) in separate clean copies, rather than mixing this signed package with the latest main source; use those copies as ROOT components. and Linux OpenSSL 3 and Python 3.11+, verify against the public key pinned in the paired Studio adapter and unpack only to a new directory. The package contains upstream tokenizer/calibration/runtime resources, not model checkpoints or vendor libraries.
 
 ```bash
 cd "$ROOT"
@@ -172,13 +172,13 @@ ENGINE="$DEST/bin/tela-native"
 
 Existing users: keep your previous program/engine and data backup, update both paired external adapter and launcher manually while idle (using your existing deployment/service arguments and paths), run doctor and restart only Studio normally, then use its existing signed engine update button. Never replace an active runtime or bypass the pairing check. Direct migration from an unchanged old launcher is intentionally not supported.
 
-### 备选：隔离源码重放 / Alternative: isolated source replay
+### 最新0.6.3隔离源码重放 / Current 0.6.3 isolated source replay
 
-Freshly built binaries with a different hash are separate candidates and require their own validation; do not bypass the R4 pairing and pool guards.
+Use the current main source and pinned upstream commit `2fad9cdcaf5e39f2874c142f259dcad89a1a098e`; source-reference.json and prepare_sources.py verify the exact upstream tree, apply the combined external patch, and validate the final tree. Independently qualify the resulting binary and matching Studio adapter; preserve original pool and signed-channel guards.
 
 ```bash
 PACKAGE="$SCRATCH/tela-build-package"
-STAGE="$SCRATCH/native-verify-tela-v061"
+STAGE="$SCRATCH/native-verify-tela-v063"
 python3 "$ROOT/Thor-Tela/prepare_build_workspace.py" \
   --foundation "$ROOT/Thor-Foundation" \
   --repo "$ROOT/upstream-tela" --output "$PACKAGE" --stage "$STAGE"
