@@ -59,6 +59,16 @@ These results are from the original configuration on one existing Thor-U, not a 
 
 官方计算库来源 / Vendor sources: [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads), [cuDNN](https://developer.nvidia.com/cudnn), [cuDNN Frontend](https://github.com/NVIDIA/cudnn-frontend). Follow the authorized platform-specific installation instructions.
 
+### Optional cuDNN 9.29 runtime / 可选 cuDNN 9.29 运行库
+
+本机在保留CUDA 13.5.1、cuBLAS 13.11、原OEM驱动及签名Tela 0.6.3引擎的条件下，完成cuDNN 9.29.0.40独立运行库验收；热成片53.600 s。9.20仍是可复现的参考安装组合及回退版本。 / Tested as a reversible runtime option on the local THOR-U board; keep 9.20 as the reference installation and rollback. See [measured results](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md#optional-cudnn-929-runtime--可选-cudnn-929-运行库).
+
+- 官方下载 / [Official NVIDIA ARM64 SBSA CUDA 13 package](https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/libcudnn9-cuda-13_9.29.0.40-1_arm64.deb) · [official package index](https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/) · 500,875,726 bytes; SHA-256 `4dac0c1f9274e235cd230d607cb260fec92485bd28c09dcbb58b72e769f5e88b`.
+- 保留原库完整目录，使用 `dpkg-deb -x` 解包到独立版本目录（不覆盖系统包），完整使用同版本十个cuDNN组件；验证依赖、实际加载版本及路径，先在设备空闲时隔离运行doctor和同规格成片，再手动原子切换原运行库指针。 / Extract to a separate version directory; qualify loader/doctor and matched output while idle, then use a reversible runtime pointer. Keep the original headers/compiler reference and driver unchanged during this runtime-only trial.
+- [NVIDIA release notes](https://docs.nvidia.com/deeplearning/cudnn/backend/v9.29.0/release-notes.html) · [support matrix](https://docs.nvidia.com/deeplearning/cudnn/backend/v9.29.0/reference/support-matrix.html). CC 11.0 is not listed in the generic matrix; this option is supported by local measured qualification rather than a claim of universal OEM support. The signed engine release does not redistribute NVIDIA libraries.
+
+
+
 ### 推荐权重 / Recommended model assets
 
 新安装文本编码器首推 **官方 Comfy-Org NVFP4 AWQ**。THOR-U / Tela 0.6.3 已通过原生加载、启用全部100个预缩放字段、768×448/124帧/8步冷暖两条真实成片：暖态55.270秒、文本阶段0.81秒、双50层常驻。参见 [唯一详细性能基线](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md)。按固定官方文件校验SHA、原生doctor、配对签名及现场短测；兼容备选仍为INT4 W4A8或INT8 ConvRot。现役选择以运营者配置为准。
