@@ -32,9 +32,9 @@ Pico is a separate LLM consumer, not part of this three-repository H3 stack.
 
 ## 2. 当前验收效果 / Verified results
 
-当前本机正式：Tela 0.6.3（弹性双常驻、独立本机签名）／官方 Studio 0.5.9 外置适配，Foundation v0.1.0 底座不变。新源码路径见 [0.6.3外置补丁与构建](https://github.com/tobecsw/Thor-Tela/blob/main/ELASTIC-RESIDENCY.md) 和 [配套Studio原生Serve](https://github.com/tobecsw/Thor-Studio/tree/main/studio/native-residency)，[实机性能](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md)。原 0.6.2 R4 签名发行及 R5 外置标签保留供历史版安装。既有部署先备份，保持模型和配置，手动更新精确配套外置文件后再安装经本机资格验证的签名引擎。
+当前正式签名发行：Tela 0.6.3 R6，配套 Studio 0.5.9 与 Foundation v0.1.0。可直接下载预编译包，或按固定源码补丁构建；保留 R4 回退。
 
-Current local production is Tela 0.6.3 with elastic dual residency and its separately signed local qualification, paired with official Studio 0.5.9 and unchanged Foundation v0.1.0. Follow the linked 0.6.3 pinned external patch and matching Studio guide for a new source build. The published 0.6.2 R4 signed package and R5 adapter tags remain available as the historical install path. Back up an existing installation and qualify the exact engine/launcher pair before a manual update.
+Current signed release: [Tela 0.6.3 R6](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.3-r6), ABI 5, paired with official Studio 0.5.9 and unchanged Foundation v0.1.0. The prebuilt path below and the pinned external source build reproduce the same engine lineage. Keep the signed R4 pair for rollback.
 
 
 | 项目 / Metric | v0.1.0 evidence |
@@ -68,7 +68,7 @@ For new installations, prefer the **official Comfy-Org NVFP4 AWQ** text encoder:
 | 用途 / Role | 文件（相对于 MODELS） / File relative to MODELS | 国外官方 / Hugging Face | 国内官方 / ModelScope |
 |---|---|---|---|
 | 主模型 / DiT INT8 | `diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors` | [文件 / File](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) · [下载 / Download](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) | [同组织模型库 / Publisher repository](https://modelscope.cn/models/Comfy-Org/MiniMax-H3) |
-| 官方文本首推 / Official NVFP4 AWQ | `text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` | [文件 / File](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/692fad86c2884d799044955bfdcd9a5bdccd98a9/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) · [下载 / Download](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/692fad86c2884d799044955bfdcd9a5bdccd98a9/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) | [同组织模型库 / Publisher repository](https://modelscope.cn/models/Comfy-Org/MiniMax-H3) |
+| 官方文本首推 / Official NVFP4 AWQ | `text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` | [文件 / File](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/4b53a35191437de05370da548e59aeabe2a5a09a/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) · [下载 / Download](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4b53a35191437de05370da548e59aeabe2a5a09a/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) | [同组织模型库 / Publisher repository](https://modelscope.cn/models/Comfy-Org/MiniMax-H3) |
 | 兼容备选 / Official INT4 W4A8 | `text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors` | [原作者 / Upstream](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4) | — |
 | 兼容备选 / Official INT8 ConvRot | `text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors` | [文件 / File](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors) · [下载 / Download](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors) | [同组织模型库 / Publisher repository](https://modelscope.cn/models/Comfy-Org/MiniMax-H3) |
 | 视频 VAE 质量优先 / Quality | `vae/minimax_h3_video_vae_fp16.safetensors` | [文件 / File](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_video_vae_fp16.safetensors) · [下载 / Download](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors) | [同组织模型库 / Publisher repository](https://modelscope.cn/models/Comfy-Org/MiniMax-H3) |
@@ -145,6 +145,39 @@ python3 "$ROOT/Thor-Foundation/foundation/check_foundation.py" \
 Preflight creates a new compiler wrapper without replacing the runtime. Lock files must exist and be shared. Use `--standalone` only on a dedicated test board with coordinated workloads.
 
 ## 6. 第三步：安装签名 Thor-Tela 或隔离源码构建 / Step 3: Signed package or isolated source build
+
+### R6 签名预编译安装 / Current signed prebuilt installation
+
+[Release](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.3-r6) ? [Engine package](https://github.com/tobecsw/Thor-Tela/releases/download/v0.6.3-r6/Thor-Tela-v0.6.3-linux-aarch64-sm110a.tar.gz) ? [Matching Studio source](https://github.com/tobecsw/Thor-Studio/tree/70a803d4658724a6fcd812c9565befde98189a31).
+
+下载引擎包、thor-channel.json、SHA256SUMS；使用 Studio 源码中固定的公钥验签，在新目录解包。先配置 Foundation 和官方模型，完成 doctor 与短片验收。既有用户空闲时手动更新配套 launcher/adapter，再使用原签名升级按钮；保留 R4。
+
+Download the archive, signed channel and SHA256SUMS into one directory. Use the pinned public key in the paired Studio source, then unpack into a new directory. The existing Studio manual update path accepts the same signed engine after updating the paired launcher and adapter. Keep the previous verified pair.
+
+```bash
+cd "$ROOT/Thor-Tela"
+git checkout 0a849b77dac3b9af6dcdea44071c9023b691ef1d
+cd "$ROOT/Thor-Studio"
+git checkout 70a803d4658724a6fcd812c9565befde98189a31
+DOWNLOAD=/path/to/download-directory
+PACKAGE="$DOWNLOAD/Thor-Tela-v0.6.3-linux-aarch64-sm110a.tar.gz"
+CHANNEL="$DOWNLOAD/thor-channel.json"
+DEST="$SCRATCH/tela-0.6.3-r6"
+(cd "$DOWNLOAD" && sha256sum -c SHA256SUMS)
+PYTHONPATH="$ROOT/Thor-Studio/studio/adapter" python3 - "$CHANNEL" "$PACKAGE" "$DEST" <<'PY'
+from pathlib import Path
+import sys
+from thor_studio.engine_channel import signed,unpack,QUALIFIED_RELEASES
+manifest=signed(Path(sys.argv[1]).read_bytes())
+assert manifest['version']=='0.6.3' and manifest['engine']==QUALIFIED_RELEASES['0.6.3']['engine']
+dest=Path(sys.argv[3]);dest.mkdir()
+engine=unpack(Path(sys.argv[2]),dest,manifest)
+print(engine)
+PY
+ENGINE="$DEST/bin/tela-native"
+```
+
+R6 source defaults retain the optional elastic cache off. Enable it only in the audited native Serve profile described in the [residency guide](https://github.com/tobecsw/Thor-Tela/blob/main/ELASTIC-RESIDENCY.md); normal CLI and Studio setup use the steps below. The release archive SHA256 is `c404e19c54a514fa9bf15f107b1a78434c494006db3f442889fe21fceb070181`.
 
 ### 历史R4/R5签名安装 / Historical R4/R5 signed installation
 
