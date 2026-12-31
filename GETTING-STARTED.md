@@ -71,9 +71,9 @@ These results are from the original configuration on one existing Thor-U, not a 
 
 ### 推荐权重 / Recommended model assets
 
-新安装文本编码器首推 **官方 Comfy-Org NVFP4 AWQ**。THOR-U / Tela 0.6.3 已通过原生加载、启用全部100个预缩放字段、768×448/124帧/8步冷暖两条真实成片：暖态55.270秒、文本阶段0.81秒、双50层常驻。参见 [唯一详细性能基线](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md)。按固定官方文件校验SHA、原生doctor、配对签名及现场短测；兼容备选仍为INT4 W4A8或INT8 ConvRot。现役选择以运营者配置为准。
+新安装文本编码器首推 **官方 Comfy-Org NVFP4 AWQ**。THOR-U / Tela 0.6.3 已通过原生加载、启用全部100个预缩放字段、768×448/124帧/8步冷暖两条真实成片：9.20暖态55.270秒、文本0.81秒；配套9.29实测暖态53.589秒、文本0.68秒、双50层常驻（冷却、温控与同规格见基线）。参见 [唯一详细性能基线](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md)。按固定官方文件校验SHA、原生doctor、配对签名及现场短测；兼容备选仍为INT4 W4A8或INT8 ConvRot。现役选择以运营者配置为准。
 
-For new installations, prefer the **official Comfy-Org NVFP4 AWQ** text encoder: measured native Tela 0.6.3 on THOR-U with 100 pre-scale tensors, two real 768×448/124-frame/8-step videos, 55.270 s warm, 0.81 s text encoding, and dual 50-layer residency. See the [benchmark](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md). Verify the official file digest, native doctor, signed pairing and local short render; compatible INT4 W4A8 and INT8 ConvRot remain alternatives. Model selection is explicit.
+For new installations, prefer the **official Comfy-Org NVFP4 AWQ** text encoder: measured native Tela 0.6.3 on THOR-U with 100 pre-scale tensors, two real 768×448/124-frame/8-step videos, 55.270 s warm and 0.81 s text encoding with 9.20; the separately qualified 9.29 runtime achieved 53.589 s warm and 0.68 s text encoding with dual 50-layer residency (cooling and thermal details in the benchmark). See the [benchmark](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md). Verify the official file digest, native doctor, signed pairing and local short render; compatible INT4 W4A8 and INT8 ConvRot remain alternatives. Model selection is explicit.
 
 | 用途 / Role | 文件（相对于 MODELS） / File relative to MODELS | 国外官方 / Hugging Face | 国内官方 / ModelScope |
 |---|---|---|---|
