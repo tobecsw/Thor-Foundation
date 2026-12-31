@@ -1,6 +1,17 @@
 # Thor-Foundation
 
-**当前验证 / Current validated stack (2026-12-30):** Foundation latest stable v0.1.0 (tag `5bef0304`), compatible with Tela 0.6.2 R4 and official Studio 0.5.9. GCC/CUDA/cuBLAS header and CPU link preflight passed on the unchanged shared runtime; drivers, CUDA and Pico were not upgraded merely to change a version label. [补丁功能与验收清单 / Patch and regression manifest](https://github.com/tobecsw/Thor-H3/blob/main/PATCH-MANIFEST.md)
+**当前验证 / Current validated stack (2026-12-31):** Foundation v0.1.0 remains the shared native toolchain and resource foundation for the latest Tela 0.6.3 elastic video/still workflow. 本机沿用45GiB池与原工具链、资源保护；本层此次更新是配套文档。 [性能基线 / Benchmark](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md) · [完整部署 / Setup](GETTING-STARTED.md).
+
+## 版本演进 / Version evolution
+
+| 日期 / Date | 版本 / Version or source | 主要进展 / Highlights |
+|---|---|---|
+| 2026-12-31 | [Elastic stack compatibility](https://github.com/tobecsw/Thor-Tela/blob/main/ELASTIC-RESIDENCY.md) | 保留共享环境并配套双常驻 / Existing runtime, elastic integration |
+| 2026-12-31 | [Official NVFP4 AWQ recipe](https://github.com/tobecsw/Thor-Foundation/commit/73436e3493403e36ba005766926a016bd51b2d9b) | 官方模型配置指引 / Model guidance |
+| 2026-12-30 | [R5 shared setup](https://github.com/tobecsw/Thor-Foundation/commit/dc391d72c1ff1dc356919b5ea5cbbb0296863978) | 配套安装 / Shared runtime |
+| 2026-12-30 | [R4 compatibility](https://github.com/tobecsw/Thor-Foundation/commit/16746d5a279386535a2d318c6b4cd4799bcad5b6) | 编译链接预检与回退 / Preflight and rollback |
+| 2026-12-13 | [v0.1.0](https://github.com/tobecsw/Thor-Foundation/releases/tag/v0.1.0) | 三层解耦 / Native foundation |
+
 
 **极简维护 · 能力解锁 · 性能调优**
 **Minimal Maintenance · Capability Unlocking · Performance Tuning**
@@ -51,4 +62,4 @@ Preflight: `python foundation/check_foundation.py --runtime <runtime> --wrapper 
 Publicly visible source; the public license for independently authored code is not yet selected. Preserve third-party licenses and attribution. See [NOTICE](NOTICE.md).
 
 
-Current paired installation: [Thor-Tela 0.6.2 R4](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.2-r4) · [Thor-Studio 0.5.9 R4](https://github.com/tobecsw/Thor-Studio/releases/tag/v0.5.9-r4) · [安装 / Setup](https://github.com/tobecsw/Thor-Foundation/blob/main/GETTING-STARTED.md)。Foundation sharing runtime/preflight remains v0.1.0; no new Foundation runtime version is claimed.
+Historical published paired installation: [Thor-Tela 0.6.2 R4](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.2-r4) · [Thor-Studio 0.5.9 R4](https://github.com/tobecsw/Thor-Studio/releases/tag/v0.5.9-r4) · [安装 / Setup](https://github.com/tobecsw/Thor-Foundation/blob/main/GETTING-STARTED.md)。Foundation sharing runtime/preflight remains v0.1.0; no new Foundation runtime version is claimed.
