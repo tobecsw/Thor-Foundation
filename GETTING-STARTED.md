@@ -61,16 +61,16 @@ These results are from the original configuration on one existing Thor-U, not a 
 
 ### 推荐权重 / Recommended model assets
 
-Thor-H3 v0.2.0 的历史候选曾记录 Comfy-Org NVFP4 AWQ；这不代表当前 Tela 0.6.2 R4 / SM110a 的 AWQ 独立验收。新安装默认选择上游官方 INT4 W4A8 或 INT8 ConvRot 候选，按本机实际 header/doctor 核验；本次未独立完成两套官方文本权重的生成验证。NVFP4 AWQ 独立列为官方候选、当前 SM110a 不自动启用或要求下载。已自备兼容 non-AWQ 权重可由原生 doctor 和真实文件头验证识别、保留别名，不作为公开默认或下载源。所有权重自行合法取得，本仓库不分发权重。
+新安装文本编码器首推官方 Comfy-Org NVFP4 AWQ（历史 Thor-H3 v0.2.0 推荐候选）。此前已核验官方 AWQ 实物及文件头，但目前尚无当前 Tela 0.6.2 R4 / SM110a 使用该官方 AWQ 权重独立成片的可复核日志，不能把文件核验等同成片验收。先核验真实文件头及原生 doctor，再做短视频实测；若不兼容或未通过，回退到能通过验收的上游官方 INT4 W4A8 或 INT8 ConvRot 备选（这两套官方文本权重也尚未独立完成本机生成验收）。不自动启用或下载任何权重。自备兼容 non-AWQ 权重可由文件头及 doctor 验证识别，但不作为公开默认或下载源。所有权重自行合法取得，本仓库不分发权重。
 
-The historical v0.2.0 candidate recorded Comfy-Org NVFP4 AWQ, which does not qualify that format for the current Tela 0.6.2 R4 SM110a runtime. For a new install, choose upstream official INT4 W4A8 or INT8 ConvRot candidates and verify the actual header and native doctor; independent render acceptance of those official text weights is still pending. Official AWQ is listed separately and is not automatically enabled or downloaded for SM110a. A user-supplied compatible non-AWQ encoder may be recognized after the real header and doctor checks; it is not the public default or a download source. Obtain assets lawfully and separately; no weights are distributed here.
+For a new install, the first recommended text encoder is official Comfy-Org NVFP4 AWQ (the historical Thor-H3 v0.2.0 recommendation candidate). The official AWQ artifact and its header were previously verified, but independently reproducible render logs for this official weight on the current Tela 0.6.2 R4 SM110a runtime have not been located; artifact verification is not render acceptance. Check the actual file header and native doctor, then perform a short video render. If incompatible or not accepted, fall back to an upstream official INT4 W4A8 or INT8 ConvRot option that passes acceptance (independent render acceptance of those two official text weights on this board is also pending). No weight is enabled or downloaded automatically. A user-supplied compatible non-AWQ encoder may be recognized after header and doctor checks, but it is not the public default or a download source. Obtain assets lawfully and separately; no weights are distributed here.
 
 | 用途 / Role | 文件（相对于 MODELS） / File relative to MODELS | 来源 / Source |
 |---|---|---|
 | 主模型 / DiT INT8 | `diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors` | [Comfy-Org](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) |
-| 官方文本 / Official text INT4 W4A8 | `text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors` | [sfumato-ai/MiniMax-H3-INT4](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4) |
-| 官方文本 / Official text INT8 ConvRot | `text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors` | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3) |
-| 官方 NVFP4 AWQ / not qualified on this SM110a runtime | `text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` | [Comfy-Org](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/4b53a35191437de05370da548e59aeabe2a5a09a/text_encoders) |
+| 官方文本首推 NVFP4 AWQ / First recommended; SM110a independent render evidence not located | `text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` | [Comfy-Org](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/4b53a35191437de05370da548e59aeabe2a5a09a/text_encoders) |
+| 兼容备选 / Official alternative INT4 W4A8 | `text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors` | [sfumato-ai/MiniMax-H3-INT4](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4) |
+| 兼容备选 / Official alternative INT8 ConvRot | `text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors` | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3) |
 | 视频 VAE 质量优先 / Quality | `vae/minimax_h3_video_vae_fp16.safetensors` | [Comfy-Org VAE](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) |
 | 视频 VAE 可选 / Optional INT8 | `vae/minimax_h3_video_vae_int8_convrot.safetensors` | [Comfy-Org VAE](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) |
 | 音频 VAE / Audio | `vae/minimax_h3_audio_vae_fp32.safetensors` | [Comfy-Org VAE](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) |
@@ -79,9 +79,9 @@ The historical v0.2.0 candidate recorded Comfy-Org NVFP4 AWQ, which does not qua
 | 可选超分 / Optional RelayVSR x2 | `diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors` | [Comfy-Org/RelayVSR](https://huggingface.co/Comfy-Org/RelayVSR/tree/202c35eb0a5bb64b7017d5a09ea9acea87b7a081) |
 | 超分 VAE / RelayVSR VAE | `vae/relayvsr_flash_vae_x2_fp32.safetensors` | [Comfy-Org/RelayVSR](https://huggingface.co/Comfy-Org/RelayVSR/tree/202c35eb0a5bb64b7017d5a09ea9acea87b7a081) |
 
-建议采用 INT8 DiT、FP8 注意力、FP16 视频 VAE、FP32 音频 VAE 和单个 Turbo LoRA；Step600 与 8 步 Turbo 为两种可选配方。权重下载后运行 doctor 并生成短视频检查安装。
+建议采用 INT8 DiT、首推官方 NVFP4 AWQ 文本编码器（须验收通过，否则使用兼容备选）、FP8 注意力、FP16 视频 VAE、FP32 音频 VAE 和单个 Turbo LoRA；Step600 与 8 步 Turbo 为两种可选配方。权重下载后运行 doctor 并生成短视频检查安装。
 
-Start with INT8 DiT, FP8 attention, FP16 video VAE, FP32 audio VAE and one Turbo LoRA. Step600 and 8-step Turbo are alternative recipes. Run doctor and a short render after installation.
+Start with INT8 DiT, the first-recommended official NVFP4 AWQ text encoder (only after acceptance; otherwise use a compatible alternative), FP8 attention, FP16 video VAE, FP32 audio VAE and one Turbo LoRA. Step600 and 8-step Turbo are alternative recipes. Run doctor and a short render after installation.
 
 ### 运行库目录约定 / Runtime layout contract
 
