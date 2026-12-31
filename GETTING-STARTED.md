@@ -32,9 +32,9 @@ Pico is a separate LLM consumer, not part of this three-repository H3 stack.
 
 ## 2. 当前验收效果 / Verified results
 
-当前本机正式0.6.2 R4 / 0.5.9；Foundation底座不变。新安装从官方Studio 0.5.9校验ZIP、[配套签名Thor-Tela R4](https://github.com/tobecsw/Thor-Tela/releases/tag/v0.6.2-r4)及三个公开仓库的当前适配开始。保留人工升级：老用户更新外置launcher后，在原按钮手动检查/切换；不要把GitHub泛`latest`（可能返回旧稳定tag）当作签名引擎版本。冷NVFP4打包须预检足够的cache/spill工作空间，本机真实曾需要14214MiB临时空间；仅精确同checkpoint/mtime/header且相同文件系统的已验派生缓存允许复用，不分发权重。
+当前本机正式：Tela 0.6.3（弹性双常驻、独立本机签名）／官方 Studio 0.5.9 外置适配，Foundation v0.1.0 底座不变。新源码路径见 [0.6.3外置补丁与构建](https://github.com/tobecsw/Thor-Tela/blob/main/ELASTIC-RESIDENCY.md) 和 [配套Studio原生Serve](https://github.com/tobecsw/Thor-Studio/tree/main/studio/native-residency)，[实机性能](https://github.com/tobecsw/Thor-Tela/blob/main/BENCHMARK.md)。原 0.6.2 R4 签名发行及 R5 外置标签保留供历史版安装。既有部署先备份，保持模型和配置，手动更新精确配套外置文件后再安装经本机资格验证的签名引擎。
 
-Current local production is 0.6.2 R4 / 0.5.9 on the unchanged Foundation. Existing users must update the external launcher before clicking the signed engine update; new users install the explicitly verified version pair. Keep sufficient cache/spill disk space for first-run packing. Use the explicit published pair only; second bare-device acceptance has not been demonstrated.
+Current local production is Tela 0.6.3 with elastic dual residency and its separately signed local qualification, paired with official Studio 0.5.9 and unchanged Foundation v0.1.0. Follow the linked 0.6.3 pinned external patch and matching Studio guide for a new source build. The published 0.6.2 R4 signed package and R5 adapter tags remain available as the historical install path. Back up an existing installation and qualify the exact engine/launcher pair before a manual update.
 
 
 | 项目 / Metric | v0.1.0 evidence |
@@ -61,9 +61,9 @@ These results are from the original configuration on one existing Thor-U, not a 
 
 ### 推荐权重 / Recommended model assets
 
-新安装文本编码器首推官方 Comfy-Org NVFP4 AWQ（历史 Thor-H3 v0.2.0 推荐候选）。此前已核验官方 AWQ 实物及文件头，但目前尚无当前 Tela 0.6.2 R4 / SM110a 使用该官方 AWQ 权重独立成片的可复核日志，不能把文件核验等同成片验收。先核验真实文件头及原生 doctor，再做短视频实测；若不兼容或未通过，回退到能通过验收的上游官方 INT4 W4A8 或 INT8 ConvRot 备选（这两套官方文本权重也尚未独立完成本机生成验收）。不自动启用或下载任何权重。自备兼容 non-AWQ 权重可由文件头及 doctor 验证识别，但不作为公开默认或下载源。所有权重自行合法取得，本仓库不分发权重。
+新安装文本编码器首推官方 Comfy-Org NVFP4 AWQ（历史 Thor-H3 v0.2.0 推荐候选）。此前已核验官方 AWQ 实物及文件头，但目前尚无当前 SM110a 配套 使用该官方 AWQ 权重独立成片的可复核日志，不能把文件核验等同成片验收。先核验真实文件头及原生 doctor，再做短视频实测；若不兼容或未通过，回退到能通过验收的上游官方 INT4 W4A8 或 INT8 ConvRot 备选（这两套官方文本权重也尚未独立完成本机生成验收）。不自动启用或下载任何权重。自备兼容 non-AWQ 权重可由文件头及 doctor 验证识别，但不作为公开默认或下载源。所有权重自行合法取得，本仓库不分发权重。
 
-For a new install, the first recommended text encoder is official Comfy-Org NVFP4 AWQ (the historical Thor-H3 v0.2.0 recommendation candidate). The official AWQ artifact and its header were previously verified, but independently reproducible render logs for this official weight on the current Tela 0.6.2 R4 SM110a runtime have not been located; artifact verification is not render acceptance. Check the actual file header and native doctor, then perform a short video render. If incompatible or not accepted, fall back to an upstream official INT4 W4A8 or INT8 ConvRot option that passes acceptance (independent render acceptance of those two official text weights on this board is also pending). No weight is enabled or downloaded automatically. A user-supplied compatible non-AWQ encoder may be recognized after header and doctor checks, but it is not the public default or a download source. Obtain assets lawfully and separately; no weights are distributed here.
+For a new install, the first recommended text encoder is official Comfy-Org NVFP4 AWQ (the historical Thor-H3 v0.2.0 recommendation candidate). The official AWQ artifact and its header were previously verified, but independently reproducible render logs for this official weight on the current SM110a stack have not been located; artifact verification is not render acceptance. Check the actual file header and native doctor, then perform a short video render. If incompatible or not accepted, fall back to an upstream official INT4 W4A8 or INT8 ConvRot option that passes acceptance (independent render acceptance of those two official text weights on this board is also pending). No weight is enabled or downloaded automatically. A user-supplied compatible non-AWQ encoder may be recognized after header and doctor checks, but it is not the public default or a download source. Obtain assets lawfully and separately; no weights are distributed here.
 
 | 用途 / Role | 文件（相对于 MODELS） / File relative to MODELS | 来源 / Source |
 |---|---|---|
@@ -106,19 +106,19 @@ These are the current tool layout contracts, not directories automatically creat
 
 ## 4. 第一步：克隆三个仓库 / Step 1: Clone
 
-在目标 Linux 上，以有权限的普通用户运行。先复现发布标签，再按上游独立更新。 / Run as an authorized ordinary user on target Linux. Reproduce the tag first, then follow upstream updates independently.
+在目标 Linux 上，以有权限的普通用户运行。最新源码构建：克隆三个 main，按固定源提交进行独立重放及资格验证；历史发行路径使用下方R4/R5显式标签。 / Run as an authorized ordinary user. Current source build: clone main, replay the pinned upstream source, and qualify locally; use the explicitly paired R4/R5 tags for the historical release path.
 
 ```bash
 mkdir -p "$HOME/thor-stack"
 cd "$HOME/thor-stack"
 git clone --branch main https://github.com/tobecsw/Thor-Foundation.git
-git clone --branch adapter-v0.6.2-r5 https://github.com/tobecsw/Thor-Tela.git
-git clone --branch v0.5.9-r5 https://github.com/tobecsw/Thor-Studio.git
+git clone --branch main https://github.com/tobecsw/Thor-Tela.git
+git clone --branch main https://github.com/tobecsw/Thor-Studio.git
 git clone https://github.com/sfumato-ai/tela.git upstream-tela
 ```
 
-当前 Tela 0.6.2 R4 使用 `b714e2419016fe2b7475c354fcfda447cc5d67bd`；来源清单/外置补丁正反校验，无需修改官方仓库。Studio从[官方v0.5.9](https://github.com/panxxpan/Tela-H3-Studio/releases/tag/v0.5.9)获取并验SHA256 `0e0e426df6ea28a85c227bbc990f3158a1d15fd1622e5b459c677075ca53528a`。v0.1.0历史重放仍可从Git历史找到固定commit f0bdabbe…。
-The current Tela source reference is the v0.6.2 commit above. Source replay applies the verified external patch without changing upstream. Obtain the official Studio 0.5.9 release ZIP separately and verify the published SHA-256. A fresh isolated directory was successfully installed and started with the exact tested R4 binary and the portable paired launcher (no GPU execution); the outdated launcher was rejected before installation. A second bare device remains untested.
+最新 Tela 0.6.3 源码固定在 `2fad9cdcaf5e39f2874c142f259dcad89a1a098e`，使用 [外置重放与配置](https://github.com/tobecsw/Thor-Tela/blob/main/ELASTIC-RESIDENCY.md)。既有合格旧版0.6.2 R4 使用 `b714e2419016fe2b7475c354fcfda447cc5d67bd`。Studio从[官方v0.5.9](https://github.com/panxxpan/Tela-H3-Studio/releases/tag/v0.5.9)取得并验SHA256 `0e0e426df6ea28a85c227bbc990f3158a1d15fd1622e5b459c677075ca53528a`。
+Current 0.6.3 source uses the pinned upstream commit above, the replayable R6 + elastic patches and matching Studio external adapter. Retain an independently qualified signed previous engine. The older published R4 source, signed package and isolated launch verification remain historical reproduction evidence.
 
 ## 5. 第二步：预检 Foundation / Step 2: Foundation preflight
 
@@ -234,5 +234,5 @@ Follow NVIDIA in Foundation, use Tela's refresh/rebuild/regression workflow, and
 Upstream licenses remain applicable. Independent-code public licensing is undecided. Public visibility does not grant an unrestricted open-source license. Commands are checked against the actual CLI, but this guide has not been executed end-to-end on a second blank device; obtain and validate platform-specific dependencies and model assets separately.
 
 
-## External R5 pairing (manual)
-Use the exact existing signed Tela v0.6.2-r4 engine asset, the Thor-Tela source tag adapter-v0.6.2-r5 and Thor-Studio source tag v0.5.9-r5. Foundation v0.1.0 is unchanged. The engine channel deliberately stays on the R4 tag. On an existing install, back up and validate the exact external launcher and adapter first; retain current models/configuration and the signed previous pointer. The source-only R5 changes do not automatically install or update any engine or model. A fresh installation sets text quantization to auto and preview off; use the upstream official INT4/INT8 candidate catalog, or explicitly provide your own header/doctor-compatible local encoder. Official AWQ is not enabled or required by this SM110a runtime. The publicly maintained guard defaults to 8 GiB free spill space (operator opt-in floor at least 6 GiB) and dynamic protected host budgeting. No vendor or model binaries are distributed.
+## Historical published R4/R5 pairing (manual)
+Use the exact existing signed Tela v0.6.2-r4 engine asset, the Thor-Tela source tag adapter-v0.6.2-r5 and Thor-Studio source tag v0.5.9-r5. Foundation v0.1.0 is unchanged. The engine channel deliberately stays on the R4 tag. On an existing install, back up and validate the exact external launcher and adapter first; retain current models/configuration and the signed previous pointer. The source-only R5 changes do not automatically install or update any engine or model. A fresh installation sets text quantization to auto and preview off; prefer the official Comfy-Org NVFP4 AWQ weight after header/doctor and short-render acceptance; use compatible upstream INT4 W4A8 or INT8 ConvRot alternatives when required. No encoder is downloaded or enabled automatically. The publicly maintained guard defaults to 8 GiB free spill space (operator opt-in floor at least 6 GiB) and dynamic protected host budgeting. No vendor or model binaries are distributed.
